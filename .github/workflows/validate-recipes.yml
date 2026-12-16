@@ -41,9 +41,17 @@ jobs:
       - name: Run schema, parser, and importer unit tests
         run: go test -race -count=1 ./internal/recipe/...
 
+      - name: Build dev ans-cli from pinned ans-sdk-go fork commit
+        run: |
+          git clone --depth 1 --branch feat/cli-readiness-check https://github.com/hashgraph-online/ans-sdk-go.git "${RUNNER_TEMP}/ans-sdk-go"
+          cd "${RUNNER_TEMP}/ans-sdk-go"
+          go build -o "${RUNNER_TEMP}/ans-cli" ./cmd/ans-cli
+          "${RUNNER_TEMP}/ans-cli" readiness schema --digest
+
       - name: Validate starter templates, fixtures, and all submitted recipes
         env:
           SUMMARY_OUT_DIR: ${{ runner.temp }}/ans-pr-summary
+          ANS_CLI_BINARY: ${{ runner.temp }}/ans-cli
         run: |
           mkdir -p "${SUMMARY_OUT_DIR}"
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
