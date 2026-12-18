@@ -262,10 +262,10 @@ render_summary_markdown() {
   echo "${WORKFLOW_TEMPLATE}"
   echo '```'
   echo ""
-  echo "Or run locally with the official \`ans-cli\`:"
+  echo "Or run locally with the official \`ans-cli\` once \`readiness\` ships in a tagged \`ans-sdk-go\` release (the current v0.2.0 release does not include it yet):"
   echo ""
   echo '```sh'
-  echo "brew install agentnameservice/tap/ans-cli"
+  echo "brew install agentnameservice/ans/ans-cli"
   echo "ans-cli readiness check --recipe ans.json"
   echo "ans-cli readiness doctor --recipe ans.json"
   echo '```'
