@@ -272,6 +272,19 @@ render_summary_markdown() {
   echo ""
   echo "</details>"
   echo ""
+  echo "<details>"
+  echo "<summary>🏷️ Add an ANS Readiness badge to your README</summary>"
+  echo ""
+  echo "Once merged, link back from your repository README:"
+  echo ""
+  echo '```markdown'
+  echo "[![ANS Readiness](https://ansinfo.ai/badges/ans-ready.svg)](https://github.com/agentnameservice/ans-connectors)"
+  echo '```'
+  echo ""
+  echo "If your project is also listed in [awesome-ans](https://github.com/agentnameservice/awesome-ans), a per-repository badge is generated automatically at \`https://ansinfo.ai/badges/${FIRST_GH_REPO}.svg\`."
+  echo ""
+  echo "</details>"
+  echo ""
   echo "---"
   echo "<sub>Offline readiness verifies recipe structure, provenance, secret hygiene, and local SDK badge-binding fixtures; it does not attest live public DNS or ANS registration. · [Schema](https://github.com/agentnameservice/ans-connectors/blob/main/schemas/ans-readiness.v1.schema.json) · [Contributing](https://github.com/agentnameservice/ans-connectors/blob/main/CONTRIBUTING.md)</sub>"
 }
