@@ -32,6 +32,26 @@ The [ANS specifications](https://github.com/agentnameservice/ans-spec) describe 
      --output recipes/remote-mcp/<your-connector>/ans.json
    ```
 
+### Submit with a coding agent
+
+If you use a coding agent in your connector repository, paste this prompt to scaffold `ans.json`, validate it locally, and prepare a pull request:
+
+```text
+Read https://github.com/agentnameservice/ans-connectors/blob/main/templates/remote-mcp/ans.json
+and https://github.com/agentnameservice/ans-connectors/blob/main/schemas/ans-readiness.v1.schema.json.
+Create ans.json for this repository using our real pinned commit SHA and public STREAMABLE-HTTP MCP endpoint
+(no secrets or placeholder values), validate it against the schema, and show me the diff before opening a PR
+to agentnameservice/ans-connectors under recipes/remote-mcp/<name>/ans.json.
+```
+
+### README badge
+
+Once your connector recipe is merged, you can link back to it from your repository's README:
+
+```markdown
+[![ANS Readiness](https://ansinfo.ai/badges/ans-ready.svg)](https://github.com/agentnameservice/ans-connectors)
+```
+
 ## GitHub Action (CI)
 
 Once `ans-cli readiness` ships in a tagged `ans-sdk-go` release, add the reusable Action (`action.yml`) to any connector repository so every PR validates and scores `ans.json` / `ans.yaml`:
